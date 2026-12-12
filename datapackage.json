@@ -1,0 +1,236 @@
+{
+  "name": "world-population-census",
+  "title": "World Population by Country, 1950 to 2100 (US Census Bureau)",
+  "description": "Population of 227 countries and areas and the world every year from 1950 to 2100, from the US Census Bureau's International Database. The world passed 8.2 billion in mid-2026; Census projects it will peak at about 10.6 billion in 2093.",
+  "status": "enriched",
+  "version": "2026.12.0",
+  "keywords": [
+    "world population",
+    "world population by year",
+    "population by country",
+    "population projections to 2100",
+    "world population peak",
+    "US Census Bureau International Database",
+    "IDB",
+    "India China population",
+    "fertility rate by country",
+    "life expectancy by country",
+    "net migration by country"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Work of the US federal government. Census Bureau: \"Data/works created by Census Bureau employees generally are not subject to copyright protection within the United States\" (DS027, Research Transparency and Public Access); cite the Census Bureau as the source.",
+      "path": "https://www.census.gov/about/policies/citation.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Census Bureau, International Database (IDB), November 2026 release, entire dataset (idbzip.zip, file idb5yr.txt)",
+      "path": "https://www.census.gov/data-tools/demo/data/idb/dataset/idbzip.zip"
+    },
+    {
+      "title": "US Census Bureau, International Database: about, methodology and release notes",
+      "path": "https://www.census.gov/programs-surveys/international-programs/about/idb.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-12"
+  },
+  "resources": [
+    {
+      "name": "world",
+      "path": "data/world.csv",
+      "title": "World population by year, summed from the 227 countries and areas",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year; populations are at 1 July (midyear)."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "World population: the sum of the 227 countries and areas in the IDB."
+          },
+          {
+            "name": "population_billions",
+            "type": "number",
+            "description": "World population in billions, 3 decimals (the same figure)."
+          },
+          {
+            "name": "change",
+            "type": "integer",
+            "description": "Change from the previous year. Around a country's switch from estimates to projections this can include a break in its series; see the README."
+          },
+          {
+            "name": "change_pct",
+            "type": "number",
+            "description": "Percent change from the previous year."
+          },
+          {
+            "name": "countries",
+            "type": "integer",
+            "description": "Countries and areas summed (227 in every year)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "countries",
+      "path": "data/countries.csv",
+      "title": "Population and vital rates by country and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "country_code"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year; populations are at 1 July."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Two-letter GENC code as used by the IDB (ISO 3166 alpha-2 for nearly all; XK Kosovo, XG Gaza Strip, XW West Bank)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or area name in English."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Midyear population."
+          },
+          {
+            "name": "growth_rate_pct",
+            "type": "number",
+            "description": "Census's population growth rate for the year, percent. Blank before Census's series for that country starts."
+          },
+          {
+            "name": "births",
+            "type": "integer",
+            "description": "Births during the year. Blank in early years for many countries."
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths during the year. Blank in early years for many countries."
+          },
+          {
+            "name": "net_migrants",
+            "type": "integer",
+            "description": "Net international migrants during the year (in minus out). Blank in early years for many countries."
+          },
+          {
+            "name": "fertility_rate",
+            "type": "number",
+            "description": "Total fertility rate: births per woman over a lifetime at that year's rates."
+          },
+          {
+            "name": "life_expectancy",
+            "type": "number",
+            "description": "Life expectancy at birth, years, both sexes."
+          },
+          {
+            "name": "median_age",
+            "type": "number",
+            "description": "Median age, years."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "world-population",
+      "title": "The US Census Bureau projects world population to peak at 10.6 billion in 2093",
+      "description": "World population at midyear, billions, 1950 to 2100: estimates for the past, Census projections for the future. It passed 8 billion in 2024.",
+      "resourceName": "world",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 56,
+        "x": {
+          "label": null,
+          "tickFormat": "d"
+        },
+        "y": {
+          "grid": true,
+          "label": "World population (billions)",
+          "domain": [
+            0,
+            11
+          ]
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "population_billions",
+            "stroke": "#111827"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 1950,
+                "v": 2.56,
+                "label": "1950: 2.6 billion"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -12,
+            "textAnchor": "start"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2026,
+                "v": 8.2,
+                "label": "2026: 8.2 billion"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dx": -6,
+            "dy": -4,
+            "textAnchor": "end"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2093,
+                "v": 10.58,
+                "label": "Peak, 2093: 10.6 billion"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -12,
+            "textAnchor": "middle"
+          }
+        ]
+      }
+    }
+  ]
+}
