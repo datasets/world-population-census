@@ -195,8 +195,9 @@
             "x": "year",
             "y": "v",
             "text": "label",
-            "dy": -12,
-            "textAnchor": "start"
+            "dy": -14,
+            "textAnchor": "start",
+            "dx": 10
           },
           {
             "type": "text",
