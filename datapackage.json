@@ -1,7 +1,7 @@
 {
   "name": "world-population-census",
   "title": "World Population by Country, 1950 to 2100 (US Census Bureau)",
-  "description": "Population of 227 countries and areas and the world every year from 1950 to 2100, from the US Census Bureau's International Database. The world passed 8.2 billion in mid-2026; Census projects it will peak at about 10.6 billion in 2093.",
+  "description": "Population of 227 countries and areas and the world every year from 1950 to 2100, from the US Census Bureau's International Database. The world had about 8.2 billion people in mid-2026; Census projects it will peak at about 10.6 billion in 2093.",
   "status": "enriched",
   "version": "2026.12.0",
   "keywords": [
@@ -158,7 +158,7 @@
     {
       "name": "world-population",
       "title": "The US Census Bureau projects world population to peak at 10.6 billion in 2093",
-      "description": "World population at midyear, billions, 1950 to 2100: estimates for the past, Census projections for the future. It passed 8 billion in 2024.",
+      "description": "World population at midyear, billions, 1950 to 2100: Census estimates and projections, summed over 227 countries and areas. The midyear total first tops 8 billion in 2024.",
       "resourceName": "world",
       "specType": "plot",
       "spec": {
